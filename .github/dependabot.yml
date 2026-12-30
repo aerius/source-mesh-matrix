@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: "maven"
+    directories:
+      - "/source"
+    schedule:
+      interval: "monthly"
+    groups:
+      maven-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "patch"
+          - "minor"
+
+  - package-ecosystem: "docker"
+    directories:
+      - "/docker/**/*"
+    schedule:
+      interval: "monthly"
+    groups:
+      docker-minor-and-patch:
+        applies-to: "version-updates"
+        update-types:
+          - "patch"
+          - "minor"
+    ignore:
+      # Keep ClickHouse on an LTS release (YY.3 and YY.8); switch to the next LTS by hand.
+      # Its versions are YY.M, so Dependabot would see each monthly non-LTS release as a minor update.
+      - dependency-name: "clickhouse/clickhouse-server"
